@@ -1,0 +1,15 @@
+{
+    "name": "Candace TV",
+    "short_name": "Candace TV",
+    "start_url": "index.html#/home",
+    "display": "standalone",
+    "theme_color": "#171d19",
+    "background_color": "#171d19",
+    "icons": [
+        {
+            "src": "scyfin/candace/icon.png",
+            "sizes": "432x432",
+            "type": "image/png"
+        }
+    ]
+}

@@ -16,6 +16,10 @@
     --candace-station: url("./candace/station.svg");
 }
 
+.pageTitleWithDefaultLogo {
+    background-image: url("./candace/banner.png") !important;
+}
+
 .libraryPage .sectionTitle, .itemDetailPage .itemName {
     font-family: var(--candace-serif);
     color: #eef1e9;
