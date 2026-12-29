@@ -48,6 +48,10 @@ services:
       - ./scyfin/CSS:/jellyfin/jellyfin-web/scyfin:ro
       - ./scyfin/CSS/candace/banner.png:/jellyfin/jellyfin-web/banner-light.b113d4d1c6c07fcb73f0.png:ro
       - ./scyfin/CSS/candace/icon.png:/jellyfin/jellyfin-web/icon-transparent.baba78f2a106d9baee83.png:ro
+      - ./scyfin/CSS/candace/favicon.ico:/jellyfin/jellyfin-web/favicon.bc8d51405ec040305a87.ico:ro
+      - ./scyfin/CSS/candace/touchicon.png:/jellyfin/jellyfin-web/touchicon.f5bbb798cb2c65908633.png:ro
+      - ./scyfin/CSS/candace/manifest.json:/jellyfin/jellyfin-web/manifest.json:ro
+      - ./scyfin/CSS/candace/icon.png:/jellyfin/jellyfin-web/notificationicon.d6ecf2254db85ff3b545.png:ro
 ```
 
 Recreate the Jellyfin container to apply the mounts. For Jellyfin Web served at `/web/`, use this import in place of the CDN import.
