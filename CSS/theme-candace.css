@@ -17,7 +17,7 @@
 }
 
 .pageTitleWithDefaultLogo {
-    background-image: url("./candace/banner.png?v=portrait") !important;
+    background-image: url("./candace/banner.png?v=original") !important;
 }
 
 .libraryPage .sectionTitle, .itemDetailPage .itemName {
