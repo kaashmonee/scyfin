@@ -39,7 +39,7 @@ The drawer collapses on smaller screens. Tap any screenshot to see it at full si
 
 ## Self-host the theme and startup logos
 
-Jellyfin displays the [wordmark](CSS/candace/banner.png) or [orbit icon](CSS/candace/icon.png) before it loads custom CSS. To use both logos and serve the theme without a CDN, put this checkout in `scyfin/` next to your Compose file. Add these read-only mounts to the existing Jellyfin service, keeping its media and config mounts.
+Jellyfin displays the [wordmark](CSS/candace/banner.png) or [cartoon portrait](CSS/candace/icon.png) before it loads custom CSS. To use both logos and serve the theme without a CDN, put this checkout in `scyfin/` next to your Compose file. Add these read-only mounts to the existing Jellyfin service, keeping its media and config mounts.
 
 ```yaml
 services:
