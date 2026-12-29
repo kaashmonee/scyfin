@@ -13,7 +13,7 @@
     --secondary-background-transparent: #171d1999;
     --tertiary-background-transparent: #1e2721e6;
     --candace-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-    --candace-station: url("../images/candace-station.svg");
+    --candace-station: url("./candace/station.svg");
 }
 
 .libraryPage .sectionTitle, .itemDetailPage .itemName {

@@ -1,119 +1,63 @@
-<img src="./images/scyfin-full.png" alt="scyfin logo" width="200"/>
+# Candace TV
 
-### **Modern CSS theme for Jellyfin with support for backdrops and custom accent colors**
+A dark [Scyfin](https://github.com/loof2736/scyfin) theme for Jellyfin Web. A lakeside broadcast station greets you at sign-in. Inside, sage controls and warm serif headings frame the library.
 
-[Go to installation](#installation)
+![Candace TV sign-in at sunset with a broadcast tower above a mountain lake](images/login.png)
 
-### Candace TV
+## Install the theme
 
-On Jellyfin Web 10.11, place this import first in **Dashboard → Branding → Custom CSS code**. It includes the Scyfin base theme, the compact drawer on smaller screens and the Candace illustration. Keep existing sign-in rules below it.
+Tested with Jellyfin Web **10.11.11**. You can use Jellyfin's [built-in custom CSS](https://jellyfin.org/docs/general/clients/css-customization/) without installing a plugin.
+
+1. Open **Dashboard → Branding** for everyone, or **Settings → Display** for one browser.
+2. Paste the line below at the **top** of **Custom CSS code**. It imports the base Scyfin theme and its compact drawer. Keep your existing sign-in rules below it.
+3. Save and reload. To switch back, remove the import.
 
 ```css
 @import url("https://cdn.jsdelivr.net/gh/kaashmonee/scyfin@main/CSS/theme-candace.css");
 ```
 
-To pin a version, replace `main` with the commit SHA. Jellyfin displays its startup logo before loading custom CSS, so the server supplies the logo separately.
+This URL follows `main`. Replace `main` with a commit SHA to pin a version. The screenshots show a server with its own Authelia sign-in button and [startup logos](#self-host-the-theme-and-startup-logos). The theme leaves authentication to your server.
 
----
+## Browse the library
 
-### **Scyfin Base Theme**
-Jellyfin 10.11.X and above
-```
-@import url('https://cdn.jsdelivr.net/gh/loof2736/scyfin@latest/CSS/scyfin-theme.css');
-```
+![Desktop library with a fixed sidebar, three collections and a row of films](images/homepage.png)
 
-Jellyfin 10.10.X and lower
+The drawer collapses on smaller screens. Tap any screenshot to see it at full size.
 
-Note - You should replace the "@latest" tag with "@1.4" for any options you use with this version
-```
-@import url('https://cdn.jsdelivr.net/gh/loof2736/scyfin@v1.4/CSS/scyfin-theme.css');
-```
+<p align="center">
+  <img src="images/login-mobile.png" width="31%" alt="Candace TV sign-in on a phone">
+  <img src="images/homepage-mobile.png" width="31%" alt="Phone library with horizontal rows of cover art">
+  <img src="images/details-mobile.png" width="31%" alt="Phone title page with playback controls">
+</p>
 
-<img src="./images/homepage.png" alt="homepage" width="100%"/>
-<img src="./images/homepage-backdrops.png" alt="homepage-backdrops" width="100%"/>
-<img src="./images/details.png" alt="details" width="100%"/>
-<img src="./images/details-backdrops.png" alt="details-backdrops" width="100%"/>
-<img src="./images/movies.png" alt="movies" width="100%"/>
-<img src="./images/login.png" alt="login" width="100%"/>
+<details>
+<summary>Desktop title page</summary>
 
----
+![A desktop title page with the poster, playback controls and similar titles](images/details.png)
 
-### **Options (Add these below the base theme)**
-### Disable static left drawer 
-```
-@import url('https://cdn.jsdelivr.net/gh/loof2736/scyfin@latest/CSS/disable-static-drawer.css');
-```
+</details>
 
-### Disable backdrops on navigation pages
-This will disable backdrops on every page except the media details. Backdrops must be enabled in the client settings
-```
-@import url('https://cdn.jsdelivr.net/gh/loof2736/scyfin@latest/CSS/disable-backdrops-navigation.css');
+## Self-host the theme and startup logos
+
+Jellyfin displays the [wordmark](CSS/candace/banner.png) or [orbit icon](CSS/candace/icon.png) before it loads custom CSS. To use both logos and serve the theme without a CDN, put this checkout in `scyfin/` next to your Compose file. Add these read-only mounts to the existing Jellyfin service, keeping its media and config mounts.
+
+```yaml
+services:
+  jellyfin:
+    volumes:
+      - ./scyfin/CSS:/jellyfin/jellyfin-web/scyfin:ro
+      - ./scyfin/CSS/candace/banner.png:/jellyfin/jellyfin-web/banner-light.b113d4d1c6c07fcb73f0.png:ro
+      - ./scyfin/CSS/candace/icon.png:/jellyfin/jellyfin-web/icon-transparent.baba78f2a106d9baee83.png:ro
 ```
 
-### List view in "Identify" search
-Changes the search results in the "Identify" menu from a grid to a list. Useful for identifying items with long names
+Recreate the Jellyfin container to apply the mounts. For Jellyfin Web served at `/web/`, use this import in place of the CDN import.
+
+```css
+@import url("/web/scyfin/theme-candace.css");
 ```
-@import url('https://cdn.jsdelivr.net/gh/loof2736/scyfin@latest/CSS/identify-list-view.css');
-```
 
----
+The two destination filenames match the official Jellyfin 10.11.11 image. When upgrading, check the filenames in the web client's `.splashLogo` rules. Test both a phone and a desktop with a fresh browser session.
 
-### **Themes:**
-### Seafoam
-```
-@import url('https://cdn.jsdelivr.net/gh/loof2736/scyfin@latest/CSS/theme-seafoam.css');
-```
-<img src="./images/seafoam.png" alt="seafoam-theme" width="40%"/>
+## Credits
 
-### Coral
-```
-@import url('https://cdn.jsdelivr.net/gh/loof2736/scyfin@latest/CSS/theme-coral.css');
-```
-<img src="./images/coral.png" alt="coral-theme" width="40%"/>
-
-### Snow
-```
-@import url('https://cdn.jsdelivr.net/gh/loof2736/scyfin@latest/CSS/theme-snow.css');
-```
-<img src="./images/snow.png" alt="snow-theme" width="40%"/>
-
-### OLED
-```
-@import url('https://cdn.jsdelivr.net/gh/loof2736/scyfin@latest/CSS/theme-oled.css');
-```
-<img src="./images/homepage-oled.png" alt="homepage-oled" width="90%"/>
-<img src="./images/details-oled.png" alt="details-oled" width="90%"/>
-
----
-
-### **Installation:**
-
----
-
-**Server-wide install:**
-* Click the hamburger icon (Top left)
-* Navigate to "Dashboard" (If you don't see this, make sure you are signed in to your admin account)
-* Navigate to "Branding"
-* Near the bottom, under "Custom CSS code", paste the `@import url` for the base Scyfin theme
-    * Example:
-    * <img src="./images/install-server-base.png" alt="install-server-base" width="80%"/>
-* Optional - Paste the `@import url` for any options / themes you may want
-    * Example:
-    * <img src="./images/install-server-options.png" alt="install-server-options" width="80%"/>
-* Click "Save"
-
----
-
-**Single client install:**
-* Click the hamburger icon (Top left)
-* Navigate to "Settings"
-* Navigate to "Display"
-* Near the middle, under "Custom CSS code", paste the `@import url` for the base Scyfin theme
-    * Note - 
-        * If there is any server-wide custom CSS, you may want to enable "Disable server-provided custom CSS code", as the two themes WILL interfere with each other
-    * Example:
-    * <img src="./images/install-client-base.png" alt="install-client-base" width="80%"/>
-* Optional - Paste the `@import url` for any options / themes you may want
-    * Example:
-    * <img src="./images/install-client-options.png" alt="install-client-options" width="80%"/>
-* Click "Save"
+This fork builds on [Scyfin by loof2736](https://github.com/loof2736/scyfin) under the [GPL-3.0 license](LICENSE). Screenshots use a sample library with photography from [Unsplash](https://unsplash.com/license).
