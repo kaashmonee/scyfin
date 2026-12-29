@@ -1,0 +1,100 @@
+@import url("./scyfin-theme.css");
+@import url("./disable-static-drawer.css") (max-width: 64em);
+
+/* Candace Cloud, after dark */
+:root {
+    --primary-r: 167;
+    --primary-g: 191;
+    --primary-b: 145;
+    --secondary-accent-color: #a7bf9129;
+    --primary-background-color: #171d19;
+    --secondary-background-color: #1e2721;
+    --primary-background-transparent: #1e272180;
+    --secondary-background-transparent: #171d1999;
+    --tertiary-background-transparent: #1e2721e6;
+    --candace-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --candace-station: url("../images/candace-station.svg");
+}
+
+.libraryPage .sectionTitle, .itemDetailPage .itemName {
+    font-family: var(--candace-serif);
+    color: #eef1e9;
+}
+
+@media (min-width: 48em) {
+    #homeTab .homeSectionsContainer {
+        background:
+            linear-gradient(to right, var(--primary-background-color), transparent) right top / 48em 24em no-repeat,
+            linear-gradient(transparent, var(--primary-background-color)) right top / 48em 24em no-repeat,
+            var(--candace-station) right -8em / 48em auto no-repeat;
+    }
+}
+
+/* Keep the sign-in controls clear of the tower. */
+#loginPage {
+    background:
+        linear-gradient(90deg, #10201d 8%, #10201ddb 27%, transparent 63%),
+        var(--candace-station) 75% center / cover;
+}
+
+#loginPage > .margin-auto-y {
+    --secondary-background-color: transparent;
+    max-width: min(24em, 82vw);
+    margin: auto auto auto 6vw;
+}
+
+#loginPage > .margin-auto-y::before {
+    content: "Candace TV";
+    display: block;
+    color: #fbf8ef;
+    font: 500 min(5.2em, 13vw)/1.2 var(--candace-serif);
+    letter-spacing: -.045em;
+    margin-bottom: .4em;
+}
+
+#loginPage .readOnlyContent {
+    display: flex;
+    flex-direction: column;
+}
+
+#loginPage .loginDisclaimerContainer {
+    order: -1;
+    margin: 0 0 .5em;
+}
+
+#loginPage .loginDisclaimer, #loginPage .loginDisclaimer button {
+    width: 100%;
+}
+
+#loginPage .loginDisclaimer button {
+    background: var(--primary-accent-color);
+    color: var(--primary-background-color);
+}
+
+@media (max-aspect-ratio: 6/5) {
+    #loginPage {
+        background: linear-gradient(#112220 18%, transparent 64%),
+            var(--candace-station) 79% bottom / auto 69% no-repeat, #112220;
+    }
+
+    #loginPage > .margin-auto-y {
+        margin: 8vh auto auto;
+        text-align: center;
+    }
+}
+
+/* The desktop drawer option keeps tabs over the toolbar by default. */
+@media (max-width: 48em) {
+    .layout-desktop .skinHeader { padding-top: 0 !important; }
+    .layout-desktop .headerTabs { margin-top: 0 !important; }
+    .layout-desktop .headerLeft { min-width: 0; }
+    .layout-desktop .headerRight { position: static !important; margin: 0 !important; }
+    .layout-desktop .sectionTitleTextButton { max-width: calc(100% - 7em); }
+}
+
+@media (max-width: 26em) {
+    .skinHeader:not(.noHeaderRight) .pageTitleWithDefaultLogo {
+        max-width: calc(100vw - 19rem);
+        background-size: contain;
+    }
+}

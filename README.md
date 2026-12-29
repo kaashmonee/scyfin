@@ -4,6 +4,16 @@
 
 [Go to installation](#installation)
 
+### Candace TV
+
+On Jellyfin Web 10.11, place this import first in **Dashboard → Branding → Custom CSS code**. It includes the Scyfin base theme, the compact drawer on smaller screens and the Candace illustration. Keep existing sign-in rules below it.
+
+```css
+@import url("https://cdn.jsdelivr.net/gh/kaashmonee/scyfin@candacetv/CSS/theme-candace.css");
+```
+
+To pin a version, replace `candacetv` with the commit SHA. Jellyfin displays its startup logo before loading custom CSS, so the server supplies the logo separately.
+
 ---
 
 ### **Scyfin Base Theme**
